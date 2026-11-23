@@ -1,6 +1,6 @@
 ---
 name: humanizer-zh-tw
-version: 2.13.0
+version: 2.14.0
 description: |
   去除文字中的 AI 生成痕跡。適用於編輯或審閱文字，使其聽起來更自然、更像人類書寫。
   基於維基百科的「AI 寫作特徵」綜合指南，並同步英文版 humanizer 2.9.0 的偵測邏輯。
@@ -18,7 +18,7 @@ allowed-tools:
   - AskUserQuestion
 metadata:
   trigger: 編輯或審閱文字，去除 AI 寫作痕跡
-  source: op7418/humanizer-zh 的分支，翻譯自 blader/humanizer，參考 hardikpandya/stop-slop；2026-07-11 隨英文版 humanizer 同步至 2.9.0 結構（被動語態、說教深度腔、預告式導言、戲劇短句、金句公式、假坦白鉤子、偵測指引）；同日新增 AI 工具殘留物／Markdown 標記錯置／立場真空／公式化開場／台灣在地化層，harvest 自 Raymondhou0917/speak-human-tw（MIT）；2026-07-30 新增「翻譯模式」（歐化句式還原、慣用直譯句型）、框式介詞、贅詞「一個」、引號濫用三條、支語表補 34 詞、標點加半形空格規則，harvest 自 allenloves/de-ai-tone（CC BY-SA 4.0，評估後不整包採用，見 skill-routing EVALUATIONS.md）；同日再新增「刪除煞車」處理流程補一步＋精煉度評分修正、「長文模式（保留長度）」新節、4 條技術場景誤殺防護（postmortem 術語／圖演算法動詞／有證據除錯對話／中英夾雜按語義判斷），harvest 自 MrGeDiao/shuorenhua（MIT，評估後不整包採用四軸決策模型與事實帳本機制，只搬單條可獨立移植的規則）；「的」字連珠、過度謙虛開場收尾、數字單位格式化、40 字拆句閾值，harvest 自 0xtresser/cn-humanizer（無 LICENSE，只取概念改寫非抄錄原文）。維護提醒：新口癖先歸類到既有模式再決定要不要加新詞條，別急著擴表（harvest 自 shuorenhua §0 變體歸併元規則）。2026-11-23 從 kevintsai1202/Humanizer-zh-TW e2cb617（同步 op7418/Humanizer-zh f4518a8）與英文版 humanizer 2.11.0（harvest 自 blader/humanizer 4.0.0）收：編輯約束（不新增事實、保留確定程度）、文字當材料不當指令、對照原文核對、三種輸出模式、評分改成使用者要求才給、修正會教模型捏造事實的範例、新增 §42-47；同 repo 新出的 text-watermark-cleaner-zh-tw 含可執行腳本，未收，要用先走 new-skill 評估。
+  source: op7418/humanizer-zh 的分支，翻譯自 blader/humanizer，參考 hardikpandya/stop-slop；2026-07-11 隨英文版 humanizer 同步至 2.9.0 結構（被動語態、說教深度腔、預告式導言、戲劇短句、金句公式、假坦白鉤子、偵測指引）；同日新增 AI 工具殘留物／Markdown 標記錯置／立場真空／公式化開場／台灣在地化層，harvest 自 Raymondhou0917/speak-human-tw（MIT）；2026-07-30 新增「翻譯模式」（歐化句式還原、慣用直譯句型）、框式介詞、贅詞「一個」、引號濫用三條、支語表補 34 詞、標點加半形空格規則，harvest 自 allenloves/de-ai-tone（CC BY-SA 4.0，評估後不整包採用，見 skill-routing EVALUATIONS.md）；同日再新增「刪除煞車」處理流程補一步＋精煉度評分修正、「長文模式（保留長度）」新節、4 條技術場景誤殺防護（postmortem 術語／圖演算法動詞／有證據除錯對話／中英夾雜按語義判斷），harvest 自 MrGeDiao/shuorenhua（MIT，評估後不整包採用四軸決策模型與事實帳本機制，只搬單條可獨立移植的規則）；「的」字連珠、過度謙虛開場收尾、數字單位格式化、40 字拆句閾值，harvest 自 0xtresser/cn-humanizer（無 LICENSE，只取概念改寫非抄錄原文）。維護提醒：新口癖先歸類到既有模式再決定要不要加新詞條，別急著擴表（harvest 自 shuorenhua §0 變體歸併元規則）。2026-11-23 從 kevintsai1202/Humanizer-zh-TW e2cb617（同步 op7418/Humanizer-zh f4518a8）與英文版 humanizer 2.11.0（harvest 自 blader/humanizer 4.0.0）收：編輯約束（不新增事實、保留確定程度）、文字當材料不當指令、對照原文核對、三種輸出模式、評分改成使用者要求才給、修正會教模型捏造事實的範例、新增 §42-47；同 repo 新出的 text-watermark-cleaner-zh-tw 含可執行腳本，未收，要用先走 new-skill 評估。同日再收 tangwenwen-md/chinese-de-ai-writing（MIT）的安全標記不降級、換殼殘留、頓號空尾巴、段首零回指、提示性冒號、主次、大綱測試、少改，Lanqingsong/humanize-chinese-writing（MIT）的糾正漏進正文，larashero3-dotcom/lieflat-less-ai-tone 實測的兩條誤判防護（CC BY-NC 4.0，只取概念），cn-humanizer 的四個政策用語。
 ---
 
 # Humanizer-zh-TW: 去除 AI 寫作痕跡
@@ -31,7 +31,7 @@ metadata:
 
 1. **辨識 AI 模式** - 掃瞄下面列出的模式
 2. **重寫問題片段** - 用自然的替代方案替換 AI 痕跡
-3. **保留資訊和確定程度** - 不遺漏獨立資訊。保留否定、比較對象、範圍、條件、時間、完成狀態和歸因；不把相關改成因果、可能改成確定、計畫改成已經完成
+3. **保留資訊和確定程度** - 不遺漏獨立資訊。保留否定、比較對象、範圍、條件、時間、完成狀態、歸因和主次；不把「X 是關鍵，Y 也有影響」拉平成並列的「先看 X，再看 Y」，不把相關改成因果、可能改成確定、計畫改成已經完成
 4. **不新增事實** - 不加原文或使用者沒提供的數字、名字、日期、經歷、引文、來源、實作細節或效能結論。原文沒有細節時，改寫也可以維持概括；需要依據卻沒有時，問使用者，或把補充建議放在正文之外
 5. **維持語調** - 匹配預期的語氣（正式、隨意、技術等）
 6. **注入靈魂** - 只在適合的文體（見「個性與靈魂」），用表達方式實現，不替作者編故事
@@ -352,7 +352,9 @@ metadata:
 
 **量化規則與稻草人測試：** 每千字至多一次，且只在讀者真的可能誤以為是前半句時才允許用——問自己：真的有人會相信「這只是 X」嗎？若 X 是沒人會主張的稻草人，直接陳述後半句。遞進式「不僅 X，更 Y」的測試相同：單說 Y 有損失嗎？沒有就直接說 Y。
 
-*量化規則來源：改編自 [allenloves/de-ai-tone](https://github.com/allenloves/de-ai-tone)（CC BY-SA 4.0）。*
+**換殼殘留：** 改掉「不是 A 而是 B」之後換成「與其 A，不如 B」「看似 A，實則 B」，也只是換了殼，照樣直接說 B。
+
+*量化規則來源：改編自 [allenloves/de-ai-tone](https://github.com/allenloves/de-ai-tone)（CC BY-SA 4.0）。換殼殘留改編自 [tangwenwen-md/chinese-de-ai-writing](https://github.com/tangwenwen-md/chinese-de-ai-writing)（MIT）。*
 
 ---
 
@@ -365,6 +367,10 @@ metadata:
 
 **改寫後：**
 > 活動包括演講和小組討論。會議之間還有非正式社交的時間。
+
+**頓號空尾巴：** 頓號串了三項以上，後面又接「等多個方面」「等諸多因素」，刪掉空尾巴。原文沒給輕重時不要替作者挑重點；醫療說明和檢查清單的項目一項都不壓縮。人類本來就常用頓號羅列，要抓的是密集出現加上空尾巴：tangwenwen-md 的對照裡，Claude 問答樣本有 37.5% 的文件頓號羅列密度超過人類基線兩倍，人類問答語料只有 0.9%。
+
+*頓號空尾巴改編自 [tangwenwen-md/chinese-de-ai-writing](https://github.com/tangwenwen-md/chinese-de-ai-writing)（MIT）。*
 
 ---
 
@@ -475,6 +481,10 @@ metadata:
 
 **改寫後：**
 > 產品在第三季發布。使用者研究顯示更喜歡簡單。下一步：安排後續會議。
+
+**安全標記不降級：** 表示「不要做」的 ❌、⚠️ 不能跟裝飾性表情符號一起刪掉。刪的時候改寫成「別⋯⋯」開頭的句子，否則錯誤做法會變成跟正確步驟同格式的指令。危險訊號和警告的粗體同樣保留；要貼到純文字平台、照第 23 種轉掉粗體時，改用「注意：」這類文字把警告留下來。
+
+*安全標記改編自 [tangwenwen-md/chinese-de-ai-writing](https://github.com/tangwenwen-md/chinese-de-ai-writing)（MIT），它的第一輪改稿實測就犯了這個錯。*
 
 ---
 
@@ -651,6 +661,10 @@ metadata:
 
 *來源：[Raymondhou0917/speak-human-tw](https://github.com/Raymondhou0917/speak-human-tw)（MIT）／英文版 humanizer #27 Persuasive Authority Tropes。*
 
+**段首零回指：** 不是第一段，開頭卻直接說「關鍵在於」「更重要的是」「看起來」，沒交代在評論什麼。後面接的是實際內容時，補一個「這」接回上文，或併進上一段；後面只是把普通觀點重講一遍，照上面的動作整句刪掉。這個訊號在 lieflat 的兩輪實測都同向，第二輪轉弱，單獨出現時只當線索。
+
+*段首零回指改編自 [tangwenwen-md/chinese-de-ai-writing](https://github.com/tangwenwen-md/chinese-de-ai-writing)（MIT）；兩輪實測取自 larashero3-dotcom/lieflat-less-ai-tone，只取概念。*
+
 ### 31. 預告式導言
 
 **識別信號：** 廢話不多說、話不多說直接進入主題、讓我們一起來看看、接下來帶你了解、先說結論（後面卻沒馬上說結論）、以下就來一一拆解
@@ -666,6 +680,10 @@ metadata:
 **動作：** 刪掉「接下來帶你看／話不多說」這類過場句，第一句就進正題。真的需要的小標或段落連接詞（「先講第一點」）不算，密集的自我報備才算。
 
 *來源：[Raymondhou0917/speak-human-tw](https://github.com/Raymondhou0917/speak-human-tw)（MIT）／英文版 humanizer #28 Signposting and Announcements。*
+
+**提示性冒號：** 「核心是：」「答案是：」「一句話總結：」先喊口號再給內容，刪掉提示語直接講。引語、定義、總分說明的冒號保留，「問題：」「建議：」這類標籤也保留，人類回覆一樣常用。
+
+*提示性冒號改編自 [tangwenwen-md/chinese-de-ai-writing](https://github.com/tangwenwen-md/chinese-de-ai-writing)（MIT）；lieflat 第二輪實測仍同向，只取概念。*
 
 ### 32. 段落結構贅句
 
@@ -841,7 +859,7 @@ metadata:
 
 **需要注意的詞彙：** 不要誤會、我不是說、這不是在……、我並不是要、有人可能會說……但、一個直覺的做法是……但、你可能以為……其實、最簡單的做法當然是……
 
-**問題：** 文字在回應一個沒人提出的反對意見，或否定一個文中根本沒出現的方案，通常是前一版草稿的殘留。刪掉辯護；裡面真有主張就直接講。真實的反對意見、限制條件，以及讀者確實會考慮的方案要保留。連續好幾個不相干的否定，比單獨一個更可疑。
+**問題：** 文字在回應一個沒人提出的反對意見，或否定一個文中根本沒出現的方案，通常是前一版草稿的殘留，或使用者在對話裡的糾正漏進了正文：使用者說「不是 X，是 Y」，成品只寫 Y，不寫「這不是 X，而是 Y」，拿掉聊天紀錄後文章要能獨立成立。刪掉辯護；裡面真有主張就直接講。真實的反對意見、限制條件，以及讀者確實會考慮的方案要保留。連續好幾個不相干的否定，比單獨一個更可疑。
 
 **改寫前：**
 > 不要誤會，我並不是在製造焦慮。我想說的是，刪除前需要確認備份是否存在。
@@ -950,6 +968,11 @@ metadata:
 
 *以上四條來源：改編自 [MrGeDiao/shuorenhua](https://github.com/MrGeDiao/shuorenhua)（MIT）。*
 
+- **正文裡的問句。** lieflat 第一輪對照裡，人類文章的正文問句比 AI 多上一大截；第二輪配對後，Opus 的問句量跟人類差不多。兩輪都沒有 AI 問得比人多的跡象，所以為了去 AI 味而刪問句只會更遠離人的寫法。假坦白鉤子那種問句開場另外看第 36 種。
+- **翻譯腔句式本身。** 「在⋯⋯的過程中」（第 37 種）、「進行＋動詞」（第 45 種）、「值得注意的是」（第 27 種）和抽象被動句，在 lieflat 對 300 篇 AI 文的實測裡每千字不到 0.1 次，低到不能拿來判斷是不是 AI 寫的。照樣可以為了好讀而修。
+
+*以上兩條取自 larashero3-dotcom/lieflat-less-ai-tone 的實測（2026-10 起改為 CC BY-NC 4.0，只取概念，文字自寫）。*
+
 拿不準時看**成群出現**而不是單一訊號：一個破折號不算什麼，破折號＋三段式法則＋「豐富多元」＋一個「結語」段落疊在一起，才是鐵證。憑感覺判斷的人準確率跟亂猜差不多，真人寫作也一直在沾染 AI 習慣，所以別因為一個弱訊號就斷定是 AI 寫的。
 
 ### 保留人味的訊號
@@ -972,7 +995,7 @@ metadata:
 - ✓ **連續三個句子長度和結構都一樣？** 調整其中一個的結構，但不要只為了變化硬拆或硬合併
 - ✓ **段落以簡潔的單行結尾？** 變換結尾方式
 - ✓ **揭示前有破折號？** 刪除它
-- ✓ **解釋隱喻或比喻？** 信任讀者能理解
+- ✓ **比喻後面又解釋一遍？** 刪掉解釋，比喻本身保留
 - ✓ **「此外」「然而」這類連接詞？** 只是裝飾就刪；表達順序、因果、同時發生或轉折就留
 - ✓ **三段式列舉？** 湊數的就合併或改寫結構；真有三件事就保留，不要為了湊成兩項或四項而刪項或補項
 - ✓ **專有名詞後又用括號補英文或全名？** 併進句子或刪掉
@@ -994,7 +1017,11 @@ metadata:
 - ✓ **每個新增的具體資訊（數字、名字、日期、經歷、來源），在原文或使用者給的材料裡找得到嗎？** 找不到就撤回
 - ✓ **否定、條件、時間、範圍、歸因還在嗎？** 有沒有把「可能」寫成「確定」、計畫寫成已完成
 - ✓ **回覆裡先把對方已知的背景重建一遍？** 先講決定（第 47 種）
+- ✓ **把每段第一句連起來讀，已經是完整摘要？** 段落只是在展開提綱；段落能隨意對調也是同一個問題
+- ✓ **只為了改而改的句子？** 沒命中任何模式，也不屬於語氣校準、個性與靈魂或口語文字整篇改寫的改動，就改回原樣。一段改兩三處是常態，改到十處多半過頭；複查時只看自己動過的句子
 - ✓ **1,000 字以上的長文，使用者有沒有要求保長度？** 有的話切「長文模式」，輸出正文＋待確認刪除清單，不要一次全開亂縮水
+
+*大綱測試與「只為了改而改」兩條改編自 [tangwenwen-md/chinese-de-ai-writing](https://github.com/tangwenwen-md/chinese-de-ai-writing)（MIT）。*
 
 ---
 
@@ -1041,6 +1068,7 @@ metadata:
 | 閉環 | 多半整句重寫：具體說「從哪裡到哪裡接起來」 |
 | 顆粒度 | 細緻度、細節程度 |
 | 復盤 | 檢討、回顧（口語可保留，正式文字建議改） |
+| 新質生產力／數智化／頂層設計／降本增效 | 中國政策用語，多半整句重寫：具體說是什麼技術或做法（概念取自 0xtresser/cn-humanizer） |
 
 **補充：常見遺漏詞（2026-07-30 harvest）**
 
@@ -1116,7 +1144,7 @@ metadata:
 2. 寫出**草稿改寫版**：唸出來要順、句子長度要有變化、優先用具體細節與簡單結構（是/有）、語氣符合上下文
 3. 自問：**「下面這段哪裡還是一眼看出是 AI 寫的？」** 簡短列出還殘留的痕跡
 3.5. **刪除煞車（反向檢查）**：自問「這段刪完之後，讀者知道的具體資訊有沒有變少？」——原文本來就有具體數字、動作、對象，刪掉空話後應該直接落回這些具體內容；原文本來就沒有具體指標，允許改得更短更直白，但**不准**用「有改進」「面臨挑戰」「能提效」這類換一個說法的空話去填那個空。需要具體依據但原文沒給時，標注「原文缺具體依據」，不要自己補一個聽起來合理的說法。反向禁令：原文只寫「提升了效率」，不能自己升級成「省了時間」「降低了成本」——這些具體詞聽起來更像人話，但原文沒有這個內容，寫上去就是編造。
-3.6. **對照原文核對**：有沒有新增、遺漏或強化主張？施事者、時間、條件、範圍、否定與歸因是否一致？特別看「可能、據稱、超過、僅、正在、計畫」這類詞承載的含義，不必逐字保留，但意思不能變。調整清單或排比之後，有沒有漏掉項目或多出新項目？
+3.6. **對照原文核對**：有沒有新增、遺漏或強化主張？施事者、時間、條件、範圍、否定與歸因是否一致？特別看「可能、據稱、超過、僅、正在、計畫」這類詞承載的含義，不必逐字保留，但意思不能變。調整清單或排比之後，有沒有漏掉項目或多出新項目？主次有沒有被拉平？刪掉的 ❌、⚠️ 原本表示「不要做」的話，改寫後否定還在嗎？
 4. 修訂成**定稿版**，處理掉那些殘留痕跡，且不含破折號或連接號（見第 16 種；程式碼、指令、路徑、URL 裡的 `-`、`--` 不算）
 
 交付方式見下方「輸出格式」。
@@ -1175,6 +1203,6 @@ metadata:
 
 ## 參考
 
-本技能基於 [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)，由 WikiProject AI Cleanup 維護，並同步英文版 [humanizer](https://github.com/blader/humanizer) 2.9.0 的偵測邏輯（被動語態、說教深度腔、預告式導言、戲劇短句、金句公式、假坦白鉤子、偵測指引）。台灣在地化層、AI 工具殘留物、Markdown 標記錯置、立場真空、公式化開場改編自 [Raymondhou0917/speak-human-tw](https://github.com/Raymondhou0917/speak-human-tw)（MIT）。翻譯模式（歐化句式還原、慣用直譯句型）、框式介詞、贅詞「一個」、引號濫用、支語表補充詞、標點半形空格規則改編自 [allenloves/de-ai-tone](https://github.com/allenloves/de-ai-tone)（CC BY-SA 4.0）。刪除煞車、長文模式（保留長度）、4 條技術場景誤殺防護改編自 [MrGeDiao/shuorenhua](https://github.com/MrGeDiao/shuorenhua)（MIT）。「的」字連珠、過度謙虛開場／收尾、數字單位格式化、長句拆分閾值改編自 [0xtresser/cn-humanizer](https://github.com/0xtresser/cn-humanizer)（無 LICENSE，只取概念改寫）。編輯約束、對照原文核對、三種輸出模式、§42-47、修正後的範例改編自 [kevintsai1202/Humanizer-zh-TW](https://github.com/kevintsai1202/Humanizer-zh-TW) e2cb617 與英文版 [humanizer](https://github.com/blader/humanizer) 4.0.0（2026-11-23）。
+本技能基於 [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)，由 WikiProject AI Cleanup 維護，並同步英文版 [humanizer](https://github.com/blader/humanizer) 2.9.0 的偵測邏輯（被動語態、說教深度腔、預告式導言、戲劇短句、金句公式、假坦白鉤子、偵測指引）。台灣在地化層、AI 工具殘留物、Markdown 標記錯置、立場真空、公式化開場改編自 [Raymondhou0917/speak-human-tw](https://github.com/Raymondhou0917/speak-human-tw)（MIT）。翻譯模式（歐化句式還原、慣用直譯句型）、框式介詞、贅詞「一個」、引號濫用、支語表補充詞、標點半形空格規則改編自 [allenloves/de-ai-tone](https://github.com/allenloves/de-ai-tone)（CC BY-SA 4.0）。刪除煞車、長文模式（保留長度）、4 條技術場景誤殺防護改編自 [MrGeDiao/shuorenhua](https://github.com/MrGeDiao/shuorenhua)（MIT）。「的」字連珠、過度謙虛開場／收尾、數字單位格式化、長句拆分閾值改編自 [0xtresser/cn-humanizer](https://github.com/0xtresser/cn-humanizer)（無 LICENSE，只取概念改寫）。編輯約束、對照原文核對、三種輸出模式、§42-47、修正後的範例改編自 [kevintsai1202/Humanizer-zh-TW](https://github.com/kevintsai1202/Humanizer-zh-TW) e2cb617 與英文版 [humanizer](https://github.com/blader/humanizer) 4.0.0（2026-11-23）。安全標記不降級、換殼殘留、頓號空尾巴、段首零回指、提示性冒號、大綱測試、少改改編自 [tangwenwen-md/chinese-de-ai-writing](https://github.com/tangwenwen-md/chinese-de-ai-writing)（MIT），糾正漏進正文改編自 [Lanqingsong/humanize-chinese-writing](https://github.com/Lanqingsong/humanize-chinese-writing)（MIT），問句與翻譯腔兩條誤判防護取自 [larashero3-dotcom/lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone) 的實測（CC BY-NC 4.0，只取概念，文字自寫）。
 
 關鍵見解：**「LLM 使用統計演算法來猜測接下來應該是什麼。結果傾向於適用於最廣泛情況的統計上最可能的結果。」**
