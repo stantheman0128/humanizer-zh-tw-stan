@@ -1,0 +1,43 @@
+# Attribution & Upstream Notices
+
+`humanizer-zh-tw-stan` is distributed under **CC BY-SA 4.0** (see `LICENSE`)
+because it incorporates adaptations from `allenloves/de-ai-tone` (CC BY-SA 4.0).
+The upstream MIT copyright notices and additional attributions are preserved below:
+
+## Upstream Base & MIT Components
+
+- **Wikipedia — Signs of AI writing** (WikiProject AI Cleanup):
+  https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+- **op7418/Humanizer-zh** — MIT License, Copyright (c) 2026 歸藏
+  https://github.com/op7418/Humanizer-zh
+- **kevintsai1202/Humanizer-zh-TW** (synced through commit `e2cb617`) — MIT License
+  https://github.com/kevintsai1202/Humanizer-zh-TW
+- **blader/humanizer** (synced through v2.9.0 / 4.0.0 concepts) — MIT License
+  https://github.com/blader/humanizer
+- **hardikpandya/stop-slop** — reference for core rules, checklist, and scoring concepts
+  https://github.com/hardikpandya/stop-slop
+- **Raymondhou0917/speak-human-tw** (`eade2c9`) — MIT License
+  Taiwan localization layer, AI tool residue, Markdown artifacts, stance vacuum, formulaic openers, and canned empathy guards.
+  https://github.com/Raymondhou0917/speak-human-tw
+- **MrGeDiao/shuorenhua** — MIT License
+  Delete brake, long-form length preservation mode, 4 technical false-positive guards, and variant-merging meta-rule.
+  https://github.com/MrGeDiao/shuorenhua
+- **tangwenwen-md/chinese-de-ai-writing** — MIT License
+  Safety-marker preservation, shell leftovers, trailing enumeration pauses, paragraph-opening zero-anaphora, indicative colons, outline test, and minimal-edit rules.
+  https://github.com/tangwenwen-md/chinese-de-ai-writing
+- **Lanqingsong/humanize-chinese-writing** — MIT License
+  Detection of conversational correction meta-text leaking into prose.
+  https://github.com/Lanqingsong/humanize-chinese-writing
+
+## CC BY-SA 4.0 Component (triggers ShareAlike on this combined repository)
+
+- **allenloves/de-ai-tone** — Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+  Translation mode (Europeanized syntax restoration & literal translation patterns), framed prepositions, redundant 「一個」, quote overuse rules, supplementary Taiwan/Mainland lexicon entries, and CJK/Latin half-width spacing rules.
+  https://github.com/allenloves/de-ai-tone
+
+## Concept-Only References (no text copied; re-authored independently)
+
+- **0xtresser/cn-humanizer** — concepts of 「的」 chaining, overly humble openers/closers, numeric unit formatting, 40-character split threshold, and four policy terms (no LICENSE in upstream; concept only).
+  https://github.com/0xtresser/cn-humanizer
+- **larashero3-dotcom/lieflat-less-ai-tone** — two false-positive guard concepts derived from empirical findings on rhetorical questions and translationese (upstream CC BY-NC 4.0; concept only, independently written text).
+  https://github.com/larashero3-dotcom/lieflat-less-ai-tone
